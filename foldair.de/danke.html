@@ -21,6 +21,9 @@
   .muted { color:var(--muted); font-size:14px; }
   ol li { margin-bottom:6px; }
   .err { color:#c0392b; }
+  .wahl { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .wahl button { padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:14px; cursor:pointer; }
+  .wahl button:hover { border-color:var(--accent); }
 </style>
 </head>
 <body>
@@ -33,6 +36,13 @@
     <p style="margin-top:0"><b id="t-key">Dein Lizenzschlüssel</b> <span class="muted" id="art"></span></p>
     <div id="key"></div>
     <p style="margin:14px 0 0"><button class="btn primary" id="kopieren">Schlüssel kopieren</button> <span class="muted" id="ok"></span></p>
+  </div>
+
+  <div class="card" id="herkunft" hidden>
+    <b id="h-frage">Kurze Frage: Wie hast du von Foldair erfahren?</b>
+    <span class="muted" id="h-frei"> (freiwillig)</span>
+    <div class="wahl" id="h-wahl"></div>
+    <p class="muted" id="h-danke" hidden style="margin:10px 0 0">Danke dir, das hilft mir sehr!</p>
   </div>
 
   <div class="card" id="t-anleitung">
@@ -86,9 +96,37 @@
       document.getElementById("art").textContent = "· " + (arten[d.art] || d.art);
       document.getElementById("key").textContent = d.schluessel;
       document.getElementById("box").hidden = false;
+      herkunftZeigen();
     } catch (e) {
       hallo.innerHTML = '<span class="err">' + e.message + '</span>' + T.fehler;
     }
+  }
+  /* 28.11.2026 (Ralph): freiwillig fragen, woher der Käufer kommt – einmal je Bestellung (Supabase fd_herkunft) */
+  function herkunftZeigen() {
+    try { if (localStorage.getItem("fd_herkunft_" + id)) return; } catch (e) {}
+    const W = EN
+      ? [["google","Google search"],["facebook","Facebook"],["instagram","Instagram"],["youtube","YouTube"],["freunde","A friend"],["forum","Forum or Reddit"],["presse","Article or press"],["sonstiges","Other"]]
+      : [["google","Google-Suche"],["facebook","Facebook"],["instagram","Instagram"],["youtube","YouTube"],["freunde","Empfehlung"],["forum","Forum oder Reddit"],["presse","Artikel oder Presse"],["sonstiges","Sonstiges"]];
+    if (EN) {
+      document.getElementById("h-frage").textContent = "Quick question: how did you hear about Foldair?";
+      document.getElementById("h-frei").textContent = " (optional)";
+      document.getElementById("h-danke").textContent = "Thank you, that helps me a lot!";
+    }
+    const box = document.getElementById("h-wahl");
+    W.forEach(([wert, text]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = text;
+      b.onclick = () => {
+        fetch("https://haurbpfkfaaehorirzee.supabase.co/rest/v1/rpc/fd_herkunft", {
+          method: "POST", keepalive: true,
+          headers: { "apikey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhhdXJicGZrZmFhZWhvcmlyemVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI0MDY2OTYsImV4cCI6MjA5Nzk4MjY5Nn0.6U0bD0m2kYM2iL0KJ9fbCFvcQMXAglr8GvwmPwyHqyw", "Content-Type": "application/json" },
+          body: JSON.stringify({ p_session: id, p_antwort: wert })
+        }).catch(() => {});
+        try { localStorage.setItem("fd_herkunft_" + id, wert); } catch (e) {}
+        box.hidden = true; document.getElementById("h-danke").hidden = false;
+      };
+      box.appendChild(b);
+    });
+    document.getElementById("herkunft").hidden = false;
   }
   document.getElementById("kopieren").onclick = async () => {
     await navigator.clipboard.writeText(document.getElementById("key").textContent);
