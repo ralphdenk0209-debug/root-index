@@ -1,7 +1,7 @@
 {
-  "build": 202611291002,
-  "version": "1.0.24",
-  "notes": "Neu: eigener Markdown-Editor. .md-Dateien schön lesen und bearbeiten wie in Obsidian – mit Hinweis-Kästen, Tabellen, Häkchen, Symbolen und Schriftwahl. Öffnet mit Leertaste, Doppelklick oder in der Vorschau.",
-  "url": "https://foldair.de/download/Foldair-1.0.24.update",
-  "sha256": "8365d2effc67164c206b41f97e0f5d9495360dbcdc5c271d781546f38c690662"
+  "build": 202611291027,
+  "version": "1.0.25",
+  "notes": "Markdown-Editor: übersichtlichere Leiste in zwei Zeilen, größere Symbole, Knöpfe für Rückgängig und Wiederholen, Speichern-Anzeige und erklärende Tipps beim Darüberfahren.",
+  "url": "https://foldair.de/download/Foldair-1.0.25.update",
+  "sha256": "3a19902030dd46e1725323e8378baf8c983cbdd05c0c6ed81fc769c7a9689c8f"
 }
