@@ -1,7 +1,7 @@
 {
-  "build": 202611281628,
-  "version": "1.0.23",
-  "notes": "Schnellzugriff steht auch mit eingeblendeter Tableiste ganz oben. Die Trennlinie darunter lässt sich ziehen, Doppelklick stellt die Höhe automatisch ein.",
-  "url": "https://foldair.de/download/Foldair-1.0.23.update",
-  "sha256": "63eb4e25b944f7d2bacab6d17890efaa970ed55d56fc0b68524b0aab65b453df"
+  "build": 202611291002,
+  "version": "1.0.24",
+  "notes": "Neu: eigener Markdown-Editor. .md-Dateien schön lesen und bearbeiten wie in Obsidian – mit Hinweis-Kästen, Tabellen, Häkchen, Symbolen und Schriftwahl. Öffnet mit Leertaste, Doppelklick oder in der Vorschau.",
+  "url": "https://foldair.de/download/Foldair-1.0.24.update",
+  "sha256": "8365d2effc67164c206b41f97e0f5d9495360dbcdc5c271d781546f38c690662"
 }
