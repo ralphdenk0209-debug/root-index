@@ -880,13 +880,17 @@ async function main() {
     kanonisch: `${DOMAIN}/produkt/`,
     inhalt: `<h1>Produktverzeichnis</h1>
 <p class="marke">${geschrieben} Produkte in ${kats.length} Kategorien – jede Seite zeigt Bewertung, Zutaten und Nährwerte.</p>
-<div class="liste">${kats.map(([kat, { datei, eintraege }]) => `<a href="/produkt/${datei}">${esc(kat)} <b>${eintraege.length}</b></a>`).join("")}</div>`,
+<div class="liste">${kats.map(([kat, { datei, eintraege }]) => `<a href="/produkt/${datei}">${esc(kat)} <b>${eintraege.length}</b></a>`).join("")}</div>
+<h2>Vergleiche</h2><div class="liste"><a href="/vergleich/">Produktvergleiche: Zutaten und Nährwerte</a></div>`,
     jsonld: null,
   }));
 
   // Sitemap + robots
   /* 29.09.2026: Google liest je Sitemap hoechstens 50.000 URLs (Search Console meldete 1 Fehler,
      60.676 URLs -> 10.676 fehlten). Jetzt Teile zu je 40.000 (sitemap-de-N.xml) und sitemap.xml als Index. */
+  // 01.12.2026 (Ralph „Ja, ausrollen“): Vergleichsseiten (_werkzeuge/vergleichsseiten) mit in die Sitemap
+  if (existsSync(join(WEB, "vergleich"))) for (const f of readdirSync(join(WEB, "vergleich")).sort())
+    if (f.endsWith(".html")) urls.push(`${DOMAIN}/vergleich/${f === "index.html" ? "" : f}`);
   const TOP = Number(process.env.SITEMAP_TOP || 10000); // 08.10.2026: 2000 -> 10000 (Ralph A), Google indexiert 24.200
   for (const f of readdirSync(WEB)) if (/^sitemap-de-\d+\.xml$/.test(f)) unlinkSync(join(WEB, f));
   const auswahl = kandidaten.filter((k) => k.q >= 0)
