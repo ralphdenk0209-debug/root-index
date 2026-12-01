@@ -1,0 +1,9 @@
+# foldair.de (01.12.2026): eine Adresse fuer Google - ohne www, Ordner gleich mit https und Schraegstrich.
+# SSL endet bei INWX vor dem Server, darum https nie ueber %{HTTPS} pruefen (Endlosschleife).
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.foldair\.de$ [NC]
+RewriteRule ^ https://foldair.de%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^foldair\.de$ [NC]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^ https://foldair.de%{REQUEST_URI}/ [R=301,L]
