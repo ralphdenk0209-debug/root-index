@@ -1,7 +1,7 @@
 {
-  "build": 202611291027,
-  "version": "1.0.25",
-  "notes": "Markdown-Editor: übersichtlichere Leiste in zwei Zeilen, größere Symbole, Knöpfe für Rückgängig und Wiederholen, Speichern-Anzeige und erklärende Tipps beim Darüberfahren.",
-  "url": "https://foldair.de/download/Foldair-1.0.25.update",
-  "sha256": "3a19902030dd46e1725323e8378baf8c983cbdd05c0c6ed81fc769c7a9689c8f"
+  "build": 202612010726,
+  "version": "1.0.26",
+  "notes": "Nach den 14 Testtagen braucht Foldair eine Lizenz, sonst ist es gesperrt. Foldair erinnert an den letzten drei Tagen. Markdown-Editor: Rückgängig und Wiederholen werden jetzt zuverlässig gespeichert.",
+  "url": "https://foldair.de/download/Foldair-1.0.26.update",
+  "sha256": "b8de14a739dfe518ed24c60cd953c6c4383a3ade4d454f42e52aca3741b522fd"
 }
