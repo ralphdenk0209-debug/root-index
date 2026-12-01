@@ -37,6 +37,14 @@ cd "$WT"
 if ! node _werkzeuge/produktseiten-generieren.mjs >> "$LOG" 2>&1; then melden "Generator fehlgeschlagen - nichts veroeffentlicht"; exit 1; fi
 node _werkzeuge/produktseiten-international.mjs >> "$LOG" 2>&1 || log "International fehlgeschlagen - deutsche Seiten laufen weiter."
 
+# 01.12.2026 (Ralph „Ja, nachts“): Vergleichsseiten mit neu bauen. Passt ein Text nicht mehr zu den
+# Zahlen, bleibt die alte Seite stehen und der Mac meldet es. Ein Fehler hier stoppt die Produktseiten nicht.
+if [ -f _werkzeuge/vergleichsseiten/bauen.mjs ]; then
+  node _werkzeuge/vergleichsseiten/bauen.mjs >> "$LOG" 2>&1; VR=$?
+  if [ "$VR" = 3 ]; then melden "Vergleichsseiten: Text passt nicht mehr zu den Daten - alte Seite bleibt (Protokoll root-index-produktseiten.log)"
+  elif [ "$VR" != 0 ]; then melden "Vergleichsseiten nicht gebaut - alte bleiben"; git checkout -q -- vergleich 2>/dev/null || true; fi
+fi
+
 # Gegenmessen: nichts Leeres veroeffentlichen (wie bisher im Workflow)
 # find statt ls produkt/*.html: bei ueber 60.000 Dateien ist die Argumentliste
 # fuer ls zu lang, ls scheitert still und zaehlt 0 (Nachtlauf 12.11. 03:55)
@@ -47,6 +55,7 @@ if [ "$SEITEN" -lt 1000 ] || [ "$URLS" -lt 1000 ] || [ ! -s robots.txt ]; then
 fi
 
 git add -A produkt sitemap.xml sitemap-top.xml robots.txt
+git add -A vergleich 2>/dev/null || true
 git add -A -- 'sitemap-de-*.xml' 2>/dev/null || true
 git add -A en/product fr/produit sitemap-int.xml 2>/dev/null || true
 if git diff --cached --quiet; then log "Nichts geaendert (Seiten $SEITEN) in $(( $(date +%s)-START )) s"; exit 0; fi
