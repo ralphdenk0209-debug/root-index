@@ -1,7 +1,7 @@
 {
-  "build": 202612010726,
-  "version": "1.0.26",
-  "notes": "Nach den 14 Testtagen braucht Foldair eine Lizenz, sonst ist es gesperrt. Foldair erinnert an den letzten drei Tagen. Markdown-Editor: Rückgängig und Wiederholen werden jetzt zuverlässig gespeichert.",
-  "url": "https://foldair.de/download/Foldair-1.0.26.update",
-  "sha256": "b8de14a739dfe518ed24c60cd953c6c4383a3ade4d454f42e52aca3741b522fd"
+  "build": 202612011458,
+  "version": "1.0.27",
+  "notes": "Absturz behoben: Foldair konnte beim Zuklappen von Ordnern in der Seitenleiste abstürzen. Der Ordnerbaum flackert beim Neu-Einlesen nicht mehr.",
+  "url": "https://foldair.de/download/Foldair-1.0.27.update",
+  "sha256": "51aa97c892819e73a26abd48474e512fe344c619a5f29de7b9d41887a985dfad"
 }
