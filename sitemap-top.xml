@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://root-index.de/</loc></url>
-<url><loc>https://root-index.de/vergleich/chicoree-sirup-oder-kokosbluetenzucker.html</loc></url>
-<url><loc>https://root-index.de/vergleich/dattelsuesse-oder-dattelsirup.html</loc></url>
-<url><loc>https://root-index.de/vergleich/eatlean-reibekaese-oder-kerrygold-cheddar.html</loc></url>
-<url><loc>https://root-index.de/vergleich/exquisa-balance-oder-philadelphia-balance.html</loc></url>
-<url><loc>https://root-index.de/vergleich/frosta-gemuese-mix-oder-gemuese-pfanne.html</loc></url>
-<url><loc>https://root-index.de/vergleich/</loc></url>
-<url><loc>https://root-index.de/vergleich/nutella-oder-alnatura-haselnuss-dattel-creme.html</loc></url>
-<url><loc>https://root-index.de/vergleich/pistazienmus-oder-pistaziencreme.html</loc></url>
-<url><loc>https://root-index.de/vergleich/protein-griesspudding-oder-magerquark.html</loc></url>
-<url><loc>https://root-index.de/vergleich/protein-shake-oder-skyr.html</loc></url>
-<url><loc>https://root-index.de/vergleich/tempeh-oder-raeuchertofu.html</loc></url>
 <url><loc>https://root-index.de/produkt/</loc></url>
 <url><loc>https://root-index.de/en/</loc></url>
 <url><loc>https://root-index.de/en/how-we-rate.html</loc></url>
@@ -50,6 +39,17 @@
 <url><loc>https://root-index.de/produkt/kategorie-tofu-fleischalternativen.html</loc></url>
 <url><loc>https://root-index.de/produkt/kategorie-trinknahrung.html</loc></url>
 <url><loc>https://root-index.de/produkt/kategorie-wuerzen-saucen.html</loc></url>
+<url><loc>https://root-index.de/vergleich/chicoree-sirup-oder-kokosbluetenzucker.html</loc></url>
+<url><loc>https://root-index.de/vergleich/dattelsuesse-oder-dattelsirup.html</loc></url>
+<url><loc>https://root-index.de/vergleich/eatlean-reibekaese-oder-kerrygold-cheddar.html</loc></url>
+<url><loc>https://root-index.de/vergleich/exquisa-balance-oder-philadelphia-balance.html</loc></url>
+<url><loc>https://root-index.de/vergleich/frosta-gemuese-mix-oder-gemuese-pfanne.html</loc></url>
+<url><loc>https://root-index.de/vergleich/</loc></url>
+<url><loc>https://root-index.de/vergleich/nutella-oder-alnatura-haselnuss-dattel-creme.html</loc></url>
+<url><loc>https://root-index.de/vergleich/pistazienmus-oder-pistaziencreme.html</loc></url>
+<url><loc>https://root-index.de/vergleich/protein-griesspudding-oder-magerquark.html</loc></url>
+<url><loc>https://root-index.de/vergleich/protein-shake-oder-skyr.html</loc></url>
+<url><loc>https://root-index.de/vergleich/tempeh-oder-raeuchertofu.html</loc></url>
 <url><loc>https://root-index.de/produkt/dmbio-bio-haselnussmus-100-haselnuesse-p385.html</loc><lastmod>2026-07-11</lastmod></url>
 <url><loc>https://root-index.de/produkt/alnatura-haselnuss-dattel-creme-p853.html</loc><lastmod>2026-07-12</lastmod></url>
 <url><loc>https://root-index.de/produkt/koro-gefriergetrocknete-bananenscheiben-p96429.html</loc><lastmod>2026-10-24</lastmod></url>
@@ -6395,6 +6395,7 @@
 <url><loc>https://root-index.de/produkt/yum-joghurtzubereitung-mit-fruechten-und-haferflocken-p74317.html</loc><lastmod>2026-09-27</lastmod></url>
 <url><loc>https://root-index.de/produkt/zweifel-paprika-p74003.html</loc><lastmod>2026-09-27</lastmod></url>
 <url><loc>https://root-index.de/produkt/bertolli-sossen-bollognese-p96470.html</loc><lastmod>2026-10-29</lastmod></url>
+<url><loc>https://root-index.de/produkt/beyond-meat-beyond-smash-p96704.html</loc><lastmod>2026-12-01</lastmod></url>
 <url><loc>https://root-index.de/produkt/bischofszell-ravioli-napoletana-klein-p95919.html</loc><lastmod>2026-09-30</lastmod></url>
 <url><loc>https://root-index.de/produkt/columbus-frischei-6-bunte-eier-aus-bodenhaltung-p95821.html</loc><lastmod>2026-09-30</lastmod></url>
 <url><loc>https://root-index.de/produkt/dr-oetker-high-protein-coffee-drink-caramel-macchiato-style-p1491.html</loc><lastmod>2026-07-28</lastmod></url>
@@ -10049,5 +10050,4 @@
 <url><loc>https://root-index.de/produkt/jeden-tag-creme-fraiche-30-p50757.html</loc></url>
 <url><loc>https://root-index.de/produkt/jeden-tag-schmand-sauerrahm-24-p73138.html</loc></url>
 <url><loc>https://root-index.de/produkt/juit-cajun-chicken-luisianna-p42241.html</loc></url>
-<url><loc>https://root-index.de/produkt/just-spices-guacamole-gewuerzmix-p48589.html</loc></url>
 </urlset>
