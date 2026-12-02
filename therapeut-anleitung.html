@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anleitung Root Index Pro</title>
+<meta name="description" content="Schritt für Schritt: anmelden, Key anlegen und verschicken, was die Klientin tut, Auswertungen ansehen, Abrechnung.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon-96.png">
+<!-- 02.12.2026 (Ralph): einfache Anleitung für Fachleute mit Bildern. Alle Bilder stammen aus der Musterpraxis (erfundene Personen). -->
+<style>
+  :root{--blau:#0b2ff2;--blau-zart:#eaf1ff;--ink:#0a0a0a;--muted:#5f6368;--paper:#f3f4f6;--panel:#fff;--line:#e5e5e5;--warn-zart:#fef3c7;--warn:#8a5a00;color-scheme:light}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--blau:#6b86ff;--blau-zart:#1b2452;--ink:#eef0f4;--muted:#9aa2ae;--paper:#0d1016;--panel:#161a22;--line:#2a303b;--warn-zart:#3d2e0c;--warn:#fbbf24;color-scheme:dark}}
+  :root[data-theme="dark"]{--blau:#6b86ff;--blau-zart:#1b2452;--ink:#eef0f4;--muted:#9aa2ae;--paper:#0d1016;--panel:#161a22;--line:#2a303b;--warn-zart:#3d2e0c;--warn:#fbbf24;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+  a{color:var(--blau)}
+  .kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;max-width:860px;margin:0 auto}
+  .marke{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800}
+  .marke img{border-radius:8px} .marke small{display:block;font-weight:600;color:var(--muted);font-size:12px;line-height:1}
+  .kopf .los{background:var(--blau);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:8px 14px;font-size:15px;white-space:nowrap}
+  main{max-width:860px;margin:0 auto;padding:0 16px 48px}
+  h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:18px 0 8px;letter-spacing:-.01em}
+  .unter{color:var(--muted);margin:0 0 20px;font-size:18px}
+  .inhalt{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 28px}
+  .inhalt b{display:block;margin-bottom:6px}
+  .inhalt ol{margin:0;padding-left:22px;columns:2;column-gap:28px}
+  .inhalt li{break-inside:avoid;margin:2px 0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin:0 0 18px;scroll-margin-top:12px}
+  h2{display:flex;align-items:center;gap:12px;font-size:22px;line-height:1.25;margin:0 0 10px}
+  h2 .nr{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--blau);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800}
+  p{margin:0 0 12px}
+  ol.schritte{margin:0 0 14px;padding-left:22px} ol.schritte li{margin:4px 0}
+  figure{margin:14px 0 6px}
+  figure a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+  figure img{display:block;width:100%;height:auto}
+  figure.handy{max-width:320px}
+  figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+  .tipp{background:var(--blau-zart);border-radius:12px;padding:12px 14px;font-size:15.5px;margin:12px 0 4px}
+  .achtung{background:var(--warn-zart);border-radius:12px;padding:12px 14px;font-size:15.5px;margin:12px 0 4px}
+  .knopf{display:inline-block;background:var(--blau);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 18px;margin:6px 8px 0 0}
+  .knopf.zwei{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  b.ui{font-weight:700;white-space:nowrap}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:14px}
+  @media (max-width:600px){
+    section{padding:18px 16px 14px;border-radius:16px}
+    .inhalt ol{columns:1}
+    h2{font-size:20px}
+    .kopf .los{padding:7px 11px;font-size:14px}
+  }
+  @media print{.kopf .los,.knopf{display:none} section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <a class="marke" href="pro.html"><img src="logo-mark.png" alt="" width="32" height="32"><span>Root Index<small>Pro</small></span></a>
+  <a class="los" href="therapeut.html">Zur Anmeldung</a>
+</header>
+
+<main>
+  <h1>So arbeiten Sie mit Root Index Pro</h1>
+  <p class="unter">Eine kurze Anleitung in acht Schritten. Alle Bilder stammen aus der Musterpraxis, die Personen darin sind erfunden.</p>
+
+  <nav class="inhalt" aria-label="Inhalt">
+    <b>Inhalt</b>
+    <ol>
+      <li><a href="#anmelden">Anmelden</a></li>
+      <li><a href="#vereinbarung">Vereinbarung bestätigen</a></li>
+      <li><a href="#uebersicht">Die Übersicht</a></li>
+      <li><a href="#key">Key anlegen und verschicken</a></li>
+      <li><a href="#klientin">Was die Klientin tut</a></li>
+      <li><a href="#klienten">Klient:innen begleiten</a></li>
+      <li><a href="#auswertungen">Auswertungen und Export</a></li>
+      <li><a href="#abrechnung">Keys verwalten und Abrechnung</a></li>
+    </ol>
+  </nav>
+
+  <section id="anmelden">
+    <h2><span class="nr">1</span>Anmelden</h2>
+    <ol class="schritte">
+      <li><a href="therapeut.html">root-index.de/therapeut.html</a> öffnen, am besten am Computer.</li>
+      <li>E-Mail-Adresse und Passwort eintragen, auf <b class="ui">Anmelden</b> klicken.</li>
+      <li>Noch kein Konto? Erst auf <b class="ui">Konto anlegen</b>, dann die Bestätigungsmail öffnen. Danach schalten wir das Konto als Fachperson frei.</li>
+    </ol>
+    <figure><a href="pro-bilder/anleitung/01-anmelden.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/01-anmelden.jpg" alt="Anmeldeseite mit E-Mail, Passwort und dem Knopf Anmelden" width="1600" height="1118" loading="lazy"></a>
+      <figcaption>Die Anmeldung für Fachleute.</figcaption></figure>
+    <div class="tipp">Passwort vergessen? Auf <b class="ui">Passwort vergessen?</b> klicken. Es kommt eine Mail mit einem Link, darüber legen Sie ein neues Passwort fest.</div>
+  </section>
+
+  <section id="vereinbarung">
+    <h2><span class="nr">2</span>Vereinbarung bestätigen</h2>
+    <p>Beim ersten Öffnen erscheint die <b>Verschwiegenheitsvereinbarung</b> zwischen Ihnen und Root Index. Einmal lesen, das Häkchen setzen und auf <b class="ui">Bestätigen und weiter</b> klicken. Das ist nur einmal nötig, bei einer neuen Fassung erscheint sie wieder.</p>
+  </section>
+
+  <section id="uebersicht">
+    <h2><span class="nr">3</span>Die Übersicht</h2>
+    <p>Links steht das Menü, rechts sehen Sie alle verbundenen Personen auf einen Blick: Gemüse und Obst, Kalorien gegen das Ziel, den Root-Index-Score und wie viele Tage eingetragen wurden. Unter <b>Auffällig</b> stehen Werte, die deutlich vom Ziel abweichen.</p>
+    <figure><a href="pro-bilder/anleitung/02-uebersicht.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/02-uebersicht.jpg" alt="Übersicht der Musterpraxis mit Kennzahlen und Karten je Person" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Die Übersicht. Zum Vergrößern auf das Bild tippen.</figcaption></figure>
+    <div class="tipp">Am Handy ist das Menü oben unter dem Knopf mit den drei Strichen.</div>
+  </section>
+
+  <section id="key">
+    <h2><span class="nr">4</span>Key anlegen und verschicken</h2>
+    <p>Ein <b>Key</b> ist der persönliche Zugangscode für eine Klientin. Mit ihm bekommt sie Root Index Premium geschenkt und kann sich mit Ihrer Praxis verbinden. Pro Person gibt es einen Key.</p>
+    <ol class="schritte">
+      <li>Auf <b class="ui">Neuer Key</b> klicken und wählen, wie der Key zur Person kommt.</li>
+      <li>Bei <b>Eigene Notiz</b> etwas eintragen, woran Sie die Person erkennen, zum Beispiel Initialen. Bitte keine Diagnosen.</li>
+      <li>Die <b>Laufzeit</b> wählen, zum Beispiel 3 Monate. Sie beginnt erst, wenn die Person den Key einlöst.</li>
+      <li>Auf <b class="ui">Key anlegen</b> klicken.</li>
+    </ol>
+    <figure><a href="pro-bilder/anleitung/03-neuer-key-menue.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/03-neuer-key-menue.jpg" alt="Menü Neuer Key mit drei Wegen: per E-Mail, als QR-Karte, nur anlegen" width="1600" height="657" loading="lazy"></a>
+      <figcaption>Drei Wege: per E-Mail, als QR-Karte zum Ausdrucken oder nur anlegen.</figcaption></figure>
+    <figure><a href="pro-bilder/anleitung/05-key-fertig.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/05-key-fertig.jpg" alt="Neu angelegter Key mit Link und den Knöpfen Per E-Mail senden, QR-Code, Link kopieren" width="1600" height="715" loading="lazy"></a>
+      <figcaption>Der fertige Key. Ihre Keys beginnen mit dem Kürzel Ihrer Praxis.</figcaption></figure>
+    <p>Danach den Key verschicken:</p>
+    <ul>
+      <li><b class="ui">Per E-Mail senden</b>: Root Index schickt der Person eine Mail mit dem Link. Antworten darauf gehen an Sie.</li>
+      <li><b class="ui">QR-Code</b>: als Bild speichern oder ausdrucken, etwa für den Termin in der Praxis.</li>
+      <li><b class="ui">Link kopieren</b>: den Link selbst weitergeben, zum Beispiel per Nachricht.</li>
+    </ul>
+    <div class="achtung"><b>Vor dem Einlösen kurz über Verschwiegenheit sprechen.</b> Die Klientin bestätigt beim Verbinden, dass Sie darüber gesprochen haben.</div>
+  </section>
+
+  <section id="klientin">
+    <h2><span class="nr">5</span>Was die Klientin tut</h2>
+    <ol class="schritte">
+      <li>Sie öffnet den Link und sieht ihren Code.</li>
+      <li>Sie legt ein Konto an: mit Apple oder mit E-Mail und Passwort. Bei E-Mail bestätigt sie einmal die Mail.</li>
+      <li>Premium ist sofort freigeschaltet, ohne Abo und ohne Kosten für sie.</li>
+      <li>Sie bestätigt, dass Sie über Verschwiegenheit gesprochen haben, und entscheidet, ob Sie ihre Einträge sehen dürfen. Das ist freiwillig. Ältere Einträge sieht man nur, wenn sie das extra ankreuzt.</li>
+      <li>Dann führt sie ihr Ernährungstagebuch in der Root-Index-App oder im Browser.</li>
+    </ol>
+    <figure class="handy"><a href="pro-bilder/anleitung/11-klientin-handy.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/11-klientin-handy.jpg" alt="Seite für die Klientin am Handy: Premium geschenkt, ihr Code, Konto anlegen" width="975" height="1600" loading="lazy"></a>
+      <figcaption>So sieht die Klientin den Link am Handy.</figcaption></figure>
+    <div class="tipp">Die Klientin kann ihre Einwilligung jederzeit unter <a href="klientin.html">root-index.de/klientin.html</a> geben oder widerrufen. Ab dem Widerruf sehen Sie nichts mehr.</div>
+  </section>
+
+  <section id="klienten">
+    <h2><span class="nr">6</span>Klient:innen begleiten</h2>
+    <p>Unter <b class="ui">Klient:innen</b> stehen alle Personen. Ein Klick auf einen Namen öffnet Tag, Woche oder Monat, die Akte mit Ziel und gemeinsamen Notizen und den Bereich <b>Nur für mich</b>, den nur Ihre Praxis sieht.</p>
+    <figure><a href="pro-bilder/anleitung/07-klienten.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/07-klienten.jpg" alt="Liste der Klient:innen links, rechts die Ansicht einer Person mit Akte" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Links die Liste, rechts die gewählte Person.</figcaption></figure>
+    <p>Die Reiter oben in der Liste helfen beim Sortieren:</p>
+    <ul>
+      <li><b>Aktiv</b>: Key eingelöst, Einwilligung liegt vor.</li>
+      <li><b>Wartet</b>: Key verschickt, aber noch nicht eingelöst oder noch ohne Einwilligung. Dann sind noch keine Daten sichtbar.</li>
+      <li><b>Läuft ab</b>: Key endet bald, eventuell verlängern.</li>
+      <li><b>Archiv</b>: beendete Keys.</li>
+    </ul>
+  </section>
+
+  <section id="auswertungen">
+    <h2><span class="nr">7</span>Auswertungen und Export</h2>
+    <p>Unter <b class="ui">Auswertungen</b> sehen Sie alle Personen im Vergleich: Gemüse und Obst, Kalorien gegen das Ziel und den Score je Woche. Oben wählen Sie den Zeitraum (7, 14 oder 30 Tage).</p>
+    <figure><a href="pro-bilder/anleitung/09-auswertungen.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/09-auswertungen.jpg" alt="Auswertungen: Gemüse und Obst je Person, Kalorien gegen Soll" width="1600" height="1000" loading="lazy"></a>
+      <figcaption>Alle Personen im Vergleich.</figcaption></figure>
+    <p>Mit <b class="ui">Exportieren</b> drucken Sie die Werte oder speichern sie als PDF, zum Beispiel für den nächsten Termin.</p>
+  </section>
+
+  <section id="abrechnung">
+    <h2><span class="nr">8</span>Keys verwalten und Abrechnung</h2>
+    <p>Unter <b class="ui">Keys</b> steht jeder Key mit Laufzeit und Status. Dort können Sie einen Key <b>verlängern</b>, <b>kürzen</b> oder <b>beenden</b> und die Notiz ändern.</p>
+    <figure><a href="pro-bilder/anleitung/06-key-karte.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/06-key-karte.jpg" alt="Ein Key mit Status Läuft und Einwilligung erteilt" width="1600" height="241" loading="lazy"></a>
+      <figcaption>Ein Key mit Status: läuft, Einwilligung erteilt.</figcaption></figure>
+    <p>Unter <b class="ui">Abrechnung</b> stehen Ihr Preis und die Keys je Monat. Berechnet werden nur eingelöste Keys, jeder angefangene Monat zählt voll. Die Rechnung für den Vormonat kommt am 1. des Monats. Dort hinterlegen Sie auch die Zahlungsart (Lastschrift oder Karte).</p>
+  </section>
+
+  <section>
+    <h2>Fragen?</h2>
+    <p>Schreiben Sie uns einfach an <a href="mailto:kontakt@root-index.de">kontakt@root-index.de</a>. Zum gefahrlosen Ausprobieren gibt es die Musterpraxis mit erfundenen Personen.</p>
+    <a class="knopf" href="therapeut.html">Zur Anmeldung</a><a class="knopf zwei" href="therapeut-demo.html">Musterpraxis ansehen</a>
+  </section>
+</main>
+<footer>Root Index – wir lesen die Rückseite. <a href="pro.html">Root Index Pro</a> · <a href="impressum.html">Impressum</a></footer>
+</body>
+</html>
