@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anleitung Root Index Pro</title>
-<meta name="description" content="Schritt für Schritt: anmelden, Key anlegen und verschicken, was die Klientin tut, Auswertungen ansehen, Abrechnung.">
+<meta name="description" content="Schritt für Schritt: anmelden, Keys, Klient:innen, Akte, Ziele, Pläne, Rezepte, Berichte, Auswertungen, Abrechnung und Einstellungen.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon-96.png">
 <!-- 02.12.2026 (Ralph): einfache Anleitung für Fachleute mit Bildern. Alle Bilder stammen aus der Musterpraxis (erfundene Personen). -->
@@ -34,7 +34,11 @@
   figure{margin:14px 0 6px}
   figure a{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
   figure img{display:block;width:100%;height:auto}
-  figure.handy{max-width:320px}
+  figure.handy{max-width:320px} figure.schmal{max-width:560px}
+  h3{font-size:18px;margin:18px 0 6px}
+  .inhalt li a{text-decoration:none} .inhalt li a:hover{text-decoration:underline}
+  dl.knoepfe{margin:8px 0 12px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px} dl.knoepfe dt{font-weight:700;white-space:nowrap} dl.knoepfe dd{margin:0}
+  @media (max-width:600px){dl.knoepfe{grid-template-columns:1fr;gap:0} dl.knoepfe dd{margin:0 0 8px}}
   figcaption{font-size:14px;color:var(--muted);margin-top:6px}
   .tipp{background:var(--blau-zart);border-radius:12px;padding:12px 14px;font-size:15.5px;margin:12px 0 4px}
   .achtung{background:var(--warn-zart);border-radius:12px;padding:12px 14px;font-size:15.5px;margin:12px 0 4px}
@@ -50,7 +54,6 @@
   }
   @media print{.kopf .los,.knopf{display:none} section{break-inside:avoid}}
 </style>
-</head>
 <body>
 <header class="kopf">
   <a class="marke" href="pro.html"><img src="logo-mark.png" alt="" width="32" height="32"><span>Root Index<small>Pro</small></span></a>
@@ -59,7 +62,7 @@
 
 <main>
   <h1>So arbeiten Sie mit Root Index Pro</h1>
-  <p class="unter">Eine kurze Anleitung in acht Schritten. Alle Bilder stammen aus der Musterpraxis, die Personen darin sind erfunden.</p>
+  <p class="unter">Die ganze Arbeitsoberfläche Schritt für Schritt. Alle Bilder stammen aus der Musterpraxis, die Personen darin sind erfunden.</p>
 
   <nav class="inhalt" aria-label="Inhalt">
     <b>Inhalt</b>
@@ -69,20 +72,28 @@
       <li><a href="#uebersicht">Die Übersicht</a></li>
       <li><a href="#key">Key anlegen und verschicken</a></li>
       <li><a href="#klientin">Was die Klientin tut</a></li>
-      <li><a href="#klienten">Klient:innen begleiten</a></li>
-      <li><a href="#auswertungen">Auswertungen und Export</a></li>
-      <li><a href="#abrechnung">Keys verwalten und Abrechnung</a></li>
+      <li><a href="#klienten">Eine Person ansehen</a></li>
+      <li><a href="#akte">Akte und „Nur für mich“</a></li>
+      <li><a href="#ziele">Ziele festlegen</a></li>
+      <li><a href="#plaene">Ernährungspläne</a></li>
+      <li><a href="#rezepte">Rezepte teilen</a></li>
+      <li><a href="#berichte">Berichte drucken</a></li>
+      <li><a href="#auswertungen">Auswertungen</a></li>
+      <li><a href="#keys">Keys verlängern, übergeben, beenden</a></li>
+      <li><a href="#abrechnung">Abrechnung</a></li>
+      <li><a href="#einstellungen">Einstellungen</a></li>
+      <li><a href="#mehr">So bewertet Root Index, Wunschliste</a></li>
     </ol>
   </nav>
 
   <section id="anmelden">
     <h2><span class="nr">1</span>Anmelden</h2>
     <ol class="schritte">
-      <li><a href="therapeut.html">root-index.de/therapeut.html</a> öffnen, am besten am Computer.</li>
+      <li><a href="therapeut.html">root-index.de/therapeut.html</a> öffnen, am besten am Computer. Am Handy geht es auch.</li>
       <li>E-Mail-Adresse und Passwort eintragen, auf <b class="ui">Anmelden</b> klicken.</li>
       <li>Noch kein Konto? Erst auf <b class="ui">Konto anlegen</b>, dann die Bestätigungsmail öffnen. Danach schalten wir das Konto als Fachperson frei.</li>
     </ol>
-    <figure><a href="pro-bilder/anleitung/01-anmelden.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/01-anmelden.jpg" alt="Anmeldeseite mit E-Mail, Passwort und dem Knopf Anmelden" width="1600" height="1118" loading="lazy"></a>
+    <figure class="schmal"><a href="pro-bilder/anleitung/01-anmelden.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/01-anmelden.jpg" alt="Anmeldeseite mit E-Mail, Passwort und dem Knopf Anmelden" width="1600" height="1118" loading="lazy"></a>
       <figcaption>Die Anmeldung für Fachleute.</figcaption></figure>
     <div class="tipp">Passwort vergessen? Auf <b class="ui">Passwort vergessen?</b> klicken. Es kommt eine Mail mit einem Link, darüber legen Sie ein neues Passwort fest.</div>
   </section>
@@ -90,13 +101,14 @@
   <section id="vereinbarung">
     <h2><span class="nr">2</span>Vereinbarung bestätigen</h2>
     <p>Beim ersten Öffnen erscheint die <b>Verschwiegenheitsvereinbarung</b> zwischen Ihnen und Root Index. Einmal lesen, das Häkchen setzen und auf <b class="ui">Bestätigen und weiter</b> klicken. Das ist nur einmal nötig, bei einer neuen Fassung erscheint sie wieder.</p>
+    <p>Beim ersten Key bestätigen Sie außerdem, dass Sie gegenüber Ihren Klient:innen verschwiegen sind.</p>
   </section>
 
   <section id="uebersicht">
     <h2><span class="nr">3</span>Die Übersicht</h2>
-    <p>Links steht das Menü, rechts sehen Sie alle verbundenen Personen auf einen Blick: Gemüse und Obst, Kalorien gegen das Ziel, den Root-Index-Score und wie viele Tage eingetragen wurden. Unter <b>Auffällig</b> stehen Werte, die deutlich vom Ziel abweichen.</p>
+    <p>Links steht das Menü, rechts sehen Sie alle verbundenen Personen auf einen Blick: Gemüse und Obst, Kalorien gegen das Ziel, den Root-Index-Score und wie viele Tage eingetragen wurden. Unter <b>Auffällig</b> stehen Werte, die deutlich vom Ziel abweichen, zum Beispiel zu viel Zucker oder Salz.</p>
     <figure><a href="pro-bilder/anleitung/02-uebersicht.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/02-uebersicht.jpg" alt="Übersicht der Musterpraxis mit Kennzahlen und Karten je Person" width="1600" height="1000" loading="lazy"></a>
-      <figcaption>Die Übersicht. Zum Vergrößern auf das Bild tippen.</figcaption></figure>
+      <figcaption>Die Übersicht. Zum Vergrößern auf ein Bild tippen.</figcaption></figure>
     <div class="tipp">Am Handy ist das Menü oben unter dem Knopf mit den drei Strichen.</div>
   </section>
 
@@ -109,16 +121,16 @@
       <li>Die <b>Laufzeit</b> wählen, zum Beispiel 3 Monate. Sie beginnt erst, wenn die Person den Key einlöst.</li>
       <li>Auf <b class="ui">Key anlegen</b> klicken.</li>
     </ol>
-    <figure><a href="pro-bilder/anleitung/03-neuer-key-menue.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/03-neuer-key-menue.jpg" alt="Menü Neuer Key mit drei Wegen: per E-Mail, als QR-Karte, nur anlegen" width="1600" height="657" loading="lazy"></a>
+    <figure class="schmal"><a href="pro-bilder/anleitung/03-neuer-key-menue.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/03-neuer-key-menue.jpg" alt="Menü Neuer Key mit drei Wegen: per E-Mail, als QR-Karte, nur anlegen" width="1600" height="657" loading="lazy"></a>
       <figcaption>Drei Wege: per E-Mail, als QR-Karte zum Ausdrucken oder nur anlegen.</figcaption></figure>
     <figure><a href="pro-bilder/anleitung/05-key-fertig.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/05-key-fertig.jpg" alt="Neu angelegter Key mit Link und den Knöpfen Per E-Mail senden, QR-Code, Link kopieren" width="1600" height="715" loading="lazy"></a>
       <figcaption>Der fertige Key. Ihre Keys beginnen mit dem Kürzel Ihrer Praxis.</figcaption></figure>
     <p>Danach den Key verschicken:</p>
-    <ul>
-      <li><b class="ui">Per E-Mail senden</b>: Root Index schickt der Person eine Mail mit dem Link. Antworten darauf gehen an Sie.</li>
-      <li><b class="ui">QR-Code</b>: als Bild speichern oder ausdrucken, etwa für den Termin in der Praxis.</li>
-      <li><b class="ui">Link kopieren</b>: den Link selbst weitergeben, zum Beispiel per Nachricht.</li>
-    </ul>
+    <dl class="knoepfe">
+      <dt>Per E-Mail senden</dt><dd>Root Index schickt der Person eine Mail mit dem Link. Antworten darauf gehen an Sie. Die Adresse wird gelöscht, sobald der Key eingelöst oder beendet ist.</dd>
+      <dt>QR-Code</dt><dd>Als Bild speichern oder ausdrucken, etwa für den Termin in der Praxis. Die Person scannt ihn mit dem Handy.</dd>
+      <dt>Link kopieren</dt><dd>Den Link selbst weitergeben, zum Beispiel per Nachricht.</dd>
+    </dl>
     <div class="achtung"><b>Vor dem Einlösen kurz über Verschwiegenheit sprechen.</b> Die Klientin bestätigt beim Verbinden, dass Sie darüber gesprochen haben.</div>
   </section>
 
@@ -128,42 +140,190 @@
       <li>Sie öffnet den Link und sieht ihren Code.</li>
       <li>Sie legt ein Konto an: mit Apple oder mit E-Mail und Passwort. Bei E-Mail bestätigt sie einmal die Mail.</li>
       <li>Premium ist sofort freigeschaltet, ohne Abo und ohne Kosten für sie.</li>
-      <li>Sie bestätigt, dass Sie über Verschwiegenheit gesprochen haben, und entscheidet, ob Sie ihre Einträge sehen dürfen. Das ist freiwillig. Ältere Einträge sieht man nur, wenn sie das extra ankreuzt.</li>
-      <li>Dann führt sie ihr Ernährungstagebuch in der Root-Index-App oder im Browser.</li>
+      <li>Sie bestätigt, dass Sie über Verschwiegenheit gesprochen haben, und entscheidet, ob Sie ihre Einträge sehen dürfen. Das ist freiwillig. Ältere Einträge sehen Sie nur, wenn sie das extra ankreuzt.</li>
+      <li>Dann führt sie ihr Ernährungstagebuch in der Root-Index-App oder im Browser: scannen, suchen oder Rezepte eintragen.</li>
     </ol>
     <figure class="handy"><a href="pro-bilder/anleitung/11-klientin-handy.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/11-klientin-handy.jpg" alt="Seite für die Klientin am Handy: Premium geschenkt, ihr Code, Konto anlegen" width="975" height="1600" loading="lazy"></a>
       <figcaption>So sieht die Klientin den Link am Handy.</figcaption></figure>
-    <div class="tipp">Die Klientin kann ihre Einwilligung jederzeit unter <a href="klientin.html">root-index.de/klientin.html</a> geben oder widerrufen. Ab dem Widerruf sehen Sie nichts mehr.</div>
+    <p>Mit der Einwilligung sehen Sie ihr Ernährungstagebuch, die Tages-, Wochen- und Monatswerte, ihre Rezepte, ihren Wochenplan und ihre Profilangaben. Zyklusdaten sind immer ausgenommen.</p>
+    <div class="tipp">Die Klientin kann ihre Einwilligung jederzeit unter <a href="klientin.html">root-index.de/klientin.html</a> geben oder widerrufen. Ab dem Widerruf sehen Sie nichts mehr. Premium behält sie trotzdem bis zum Ende des Keys.</div>
   </section>
 
   <section id="klienten">
-    <h2><span class="nr">6</span>Klient:innen begleiten</h2>
-    <p>Unter <b class="ui">Klient:innen</b> stehen alle Personen. Ein Klick auf einen Namen öffnet Tag, Woche oder Monat, die Akte mit Ziel und gemeinsamen Notizen und den Bereich <b>Nur für mich</b>, den nur Ihre Praxis sieht.</p>
+    <h2><span class="nr">6</span>Eine Person ansehen</h2>
+    <p>Unter <b class="ui">Klient:innen</b> stehen links alle Personen. Ein Klick auf einen Namen öffnet rechts ihre Ansicht.</p>
     <figure><a href="pro-bilder/anleitung/07-klienten.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/07-klienten.jpg" alt="Liste der Klient:innen links, rechts die Ansicht einer Person mit Akte" width="1600" height="1000" loading="lazy"></a>
       <figcaption>Links die Liste, rechts die gewählte Person.</figcaption></figure>
-    <p>Die Reiter oben in der Liste helfen beim Sortieren:</p>
+    <h3>Die Liste</h3>
+    <dl class="knoepfe">
+      <dt>Aktiv</dt><dd>Key eingelöst, Einwilligung liegt vor.</dd>
+      <dt>Wartet</dt><dd>Key verschickt, aber noch nicht eingelöst oder noch ohne Einwilligung. Dann sind noch keine Daten sichtbar.</dd>
+      <dt>Läuft ab</dt><dd>Der Key endet bald. Eventuell verlängern (Schritt 13).</dd>
+      <dt>Archiv</dt><dd>Beendete Keys.</dd>
+    </dl>
+    <p>Über das Suchfeld finden Sie eine Person nach Name oder Key. <b class="ui">Person hinzufügen</b> legt einen neuen Key an.</p>
+    <h3>Die Ansicht einer Person</h3>
     <ul>
-      <li><b>Aktiv</b>: Key eingelöst, Einwilligung liegt vor.</li>
-      <li><b>Wartet</b>: Key verschickt, aber noch nicht eingelöst oder noch ohne Einwilligung. Dann sind noch keine Daten sichtbar.</li>
-      <li><b>Läuft ab</b>: Key endet bald, eventuell verlängern.</li>
-      <li><b>Archiv</b>: beendete Keys.</li>
+      <li>Oben wählen Sie <b>Tag</b>, <b>Woche</b> oder <b>Monat</b> und blättern mit den Pfeilen.</li>
+      <li><b>Kennzahlen</b> zeigt Kalorien, Gemüse, Obst und Score im Schnitt, mit dem Vergleich zur Vorwoche.</li>
+      <li>Darunter folgen Kalorien je Woche, Gemüse und Obst, Score, Nährwerte und der <b>Teller</b>: wie viel Gemüse und Obst, Eiweiß und Kohlenhydrate gegessen wurden.</li>
+      <li>Jede Karte lässt sich mit <b>↑ ↓</b> verschieben oder mit <b>▾</b> einklappen. So ordnen Sie die Ansicht nach Ihrer Arbeitsweise.</li>
+      <li><b class="ui">Exportieren</b> druckt die Ansicht oder speichert sie als PDF.</li>
     </ul>
+    <figure><a href="pro-bilder/anleitung/kennzahlen.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/kennzahlen.jpg" alt="Kennzahlen einer Person: Kalorien, Gemüse, Obst, Score und erfasste Tage" width="1600" height="797" loading="lazy"></a>
+      <figcaption>Kennzahlen der gewählten Woche, mit Vergleich zur Vorwoche.</figcaption></figure>
+    <div class="tipp">Alle Werte sind der Schnitt der Tage mit Einträgen. Vitamine und Mineralstoffe erscheinen erst, wenn für mindestens die Hälfte des Gegessenen Angaben vorliegen. Root Index schätzt keine fehlenden Werte.</div>
+  </section>
+
+  <section id="akte">
+    <h2><span class="nr">7</span>Akte und „Nur für mich“</h2>
+    <p>Die <b>Akte</b> ist das gemeinsame Blatt mit der Person: Ziel, Sport und Bewegung und eine gemeinsame Notiz.</p>
+    <figure><a href="pro-bilder/anleitung/akte.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/akte.jpg" alt="Akte mit Ziel, Sport und Bewegung, Notiz und dem Bereich Nur für mich" width="1600" height="1059" loading="lazy"></a>
+      <figcaption>Oben die gemeinsame Akte, unten „Nur für mich“.</figcaption></figure>
+    <dl class="knoepfe">
+      <dt>Gemeinsam bearbeiten</dt><dd>Ziel, Sport, Notiz und Profilangaben (Größe, Gewicht, Aktivität, Ernährungsform, Diabetes, Unverträglichkeiten) zusammen mit der Person ändern, zum Beispiel im Termin. Die Änderungen gelten auch in ihrer App. Jede Änderung wird mit Datum gespeichert.</dd>
+      <dt>Nur für mich</dt><dd>Eigene Stichworte und Notizen, die nur Ihre Praxis sieht, nie die Person. Planvorschläge beachten dort eingetragene Angaben wie Diabetes, Laktose, Gluten, vegan und vegetarisch.</dd>
+      <dt>Änderungen</dt><dd>Zeigt, wer wann was geändert hat.</dd>
+    </dl>
+  </section>
+
+  <section id="ziele">
+    <h2><span class="nr">8</span>Ziele festlegen</h2>
+    <p>In der Karte <b>Ziele</b> steht für jeden Wert das Soll je Tag und der Ist-Schnitt. Daneben steht, woher das Ziel kommt:</p>
+    <dl class="knoepfe">
+      <dt>App</dt><dd>Die Person hat das Ziel selbst in der App eingestellt.</dd>
+      <dt>Praxis</dt><dd>Sie haben das Ziel festgelegt. Ihr Ziel geht vor.</dd>
+      <dt>DGE</dt><dd>Richtwert der Deutschen Gesellschaft für Ernährung, wenn sonst nichts festgelegt ist.</dd>
+    </dl>
+    <p>Mit <b class="ui">Ändern</b> setzen Sie ein eigenes Ziel, auf Wunsch mit einer kurzen Notiz. Die Änderung gilt ab heute, frühere Tage bleiben, wie sie waren.</p>
+    <figure class="schmal"><a href="pro-bilder/anleitung/ziele.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/ziele.jpg" alt="Tabelle der Ziele mit Herkunft App, Praxis oder DGE, Soll und Ist" width="1404" height="1600" loading="lazy"></a>
+      <figcaption>Ziele mit Herkunft, Soll und Ist.</figcaption></figure>
+  </section>
+
+  <section id="plaene">
+    <h2><span class="nr">9</span>Ernährungspläne</h2>
+    <p>Unter <b class="ui">Pläne</b> stellen Sie für eine Person einen Plan für einen Tag bis sechs Wochen zusammen. Root Index macht einen Vorschlag, Sie prüfen und ändern ihn.</p>
+    <h3>Plan anlegen</h3>
+    <ol class="schritte">
+      <li>Oben die <b>Person</b> wählen und auf <b class="ui">Plan anlegen</b> klicken.</li>
+      <li><b>Titel</b> und <b>Zeitraum</b> eintragen, zum Beispiel „Woche 1: mehr Gemüse“ und <b class="ui">1 Woche</b>.</li>
+      <li>Bei <b>Hinweis für die Person</b> schreiben, worauf es ankommt.</li>
+      <li>Auf <b class="ui">Leere Plätze füllen</b> klicken. Root Index schlägt Rezepte und gut bewertete Produkte vor, die die Person gern isst. Allergene, Laktose, Ernährungsform, Diabetes und das Kalorienziel sind berücksichtigt. <b>Bitte fachlich prüfen.</b></li>
+      <li>Den Vorschlag anpassen (Knöpfe siehe unten).</li>
+      <li><b class="ui">Speichern und teilen</b> schickt den Plan an die Person. <b class="ui">Als Entwurf speichern</b> hebt ihn auf, ohne dass sie ihn sieht.</li>
+    </ol>
+    <figure><a href="pro-bilder/anleitung/plan-editor.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/plan-editor.jpg" alt="Plan-Editor mit Vorschlag und Wochenraster aus Frühstück, Mittag, Abendessen und Snack" width="1600" height="1069" loading="lazy"></a>
+      <figcaption>Ein Vorschlag für eine Woche. Jede Mahlzeit lässt sich festhalten, tauschen oder entfernen.</figcaption></figure>
+    <dl class="knoepfe">
+      <dt>📍 Festhalten</dt><dd>Die Mahlzeit bleibt, wenn Sie neu vorschlagen lassen.</dd>
+      <dt>↻ Tauschen</dt><dd>Ein anderer Vorschlag nur für diesen Platz.</dd>
+      <dt>✕ Entfernen</dt><dd>Die Mahlzeit fliegt raus.</dd>
+      <dt>＋ Hinzufügen</dt><dd>Selbst ein <b>Rezept</b>, ein <b>Produkt</b> oder einen freien <b>Text</b> eintragen, etwa „Handvoll Nüsse“.</dd>
+      <dt>wie Vortag</dt><dd>Übernimmt alle Mahlzeiten vom Vortag.</dd>
+      <dt>Neu vorschlagen</dt><dd>Alles neu, nur Festgehaltenes bleibt.</dd>
+      <dt>Nur Rezepte</dt><dd>Häkchen setzen, wenn keine Markenprodukte vorkommen sollen.</dd>
+    </dl>
+    <p>Die Portionen richten sich nach dem Kalorienziel: Frühstück 25 %, Mittag 30 %, Abendessen 25 %, Snack 20 %. Rechts steht je Tag die Summe und wie viel Prozent vom Ziel das sind.</p>
+    <div class="tipp"><b>Rezeptideen von Riki:</b> Im Plan gibt es den Knopf <b class="ui">Rezeptideen von Riki</b>. Sie wählen Mahlzeit, Kalorien je Portion, Ernährungsform und was weggelassen werden soll, dazu Wünsche wie „schnell, mit Hülsenfrüchten“. An die KI gehen nur diese Angaben, keine Namen und kein Tagebuch. Eine Idee wird erst mit <b class="ui">Als Rezept speichern</b> angelegt und bleibt privat.</div>
+    <h3>Was die Person sieht und was Sie danach sehen</h3>
+    <p>In der App erscheint der Plan bei der Person im Wochenplan, mit dem Namen Ihrer Praxis darüber. Sie kann ihn mit einem Klick in ihren Wochenplan übernehmen, auf Wunsch mit allen Zutaten auf der Einkaufsliste.</p>
+    <p>Danach vergleicht die Plan-Karte jeden Tag Plan und Tagebuch:</p>
+    <figure><a href="pro-bilder/anleitung/plan.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/plan.jpg" alt="Geteilter Plan mit Vergleich: grün wie geplant, gelb anders gegessen" width="1600" height="961" loading="lazy"></a>
+      <figcaption>Grün: wie geplant. Gelb: anders gegessen, darunter steht, was es war. Rot: kein Eintrag.</figcaption></figure>
+    <dl class="knoepfe">
+      <dt>Bearbeiten</dt><dd>Den Plan ändern.</dd>
+      <dt>Teilen beenden</dt><dd>Die Person sieht den Plan nicht mehr.</dd>
+      <dt>Als Vorlage nutzen</dt><dd>Den Plan kopieren, etwa für die nächste Woche oder eine andere Person.</dd>
+    </dl>
+  </section>
+
+  <section id="rezepte">
+    <h2><span class="nr">10</span>Rezepte teilen</h2>
+    <p>Unter <b class="ui">Rezepte</b> wählen Sie oben die Person. Sie sehen dann drei Listen:</p>
+    <dl class="knoepfe">
+      <dt>Mit ihr geteilt</dt><dd>Rezepte, die Sie der Person empfohlen haben.</dd>
+      <dt>Rezepte der Person</dt><dd>Was sie selbst angelegt oder gespeichert hat.</dd>
+      <dt>Zuletzt gekocht</dt><dd>Welche Rezepte sie in den letzten 7 Tagen gegessen hat, und wie oft.</dd>
+    </dl>
+    <figure><a href="pro-bilder/anleitung/rezepte.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/rezepte.jpg" alt="Rezepte: mit der Person geteilt, Rezepte der Person, zuletzt gekocht, Rezept teilen" width="1600" height="1264" loading="lazy"></a>
+      <figcaption>Oben die geteilten Rezepte, unten das Feld zum Teilen.</figcaption></figure>
+    <h3>Ein Rezept teilen</h3>
+    <ol class="schritte">
+      <li>Bei <b>Rezept teilen</b> ein Rezept suchen und anklicken. Ihre eigenen Rezepte stehen oben.</li>
+      <li>Eine <b>Notiz für die Person</b> eintragen, zum Beispiel „passt bei Laktoseintoleranz“.</li>
+      <li>Bei <b>Teilen mit</b> eine oder mehrere Personen ankreuzen.</li>
+      <li>Bei eigenen Rezepten können Sie <b>Gemeinsam bearbeiten</b> erlauben. Dann darf die Person es mit anpassen.</li>
+      <li>Auf <b class="ui">Teilen</b> klicken. Mit <b class="ui">Teilen beenden</b> nehmen Sie es zurück. Eine Kopie, die die Person sich gespeichert hat, bleibt bei ihr.</li>
+    </ol>
+    <div class="tipp"><b>Eigene Rezepte anlegen:</b> in der <a href="https://root-index.de/" target="_blank" rel="noopener">Root-Index-App</a> unter Rezepte, mit derselben Anmeldung. Root Index berechnet Nährwerte und Score. Ihre Rezepte bleiben privat, bis Sie sie teilen. Ideen liefert auch Riki im Plan (Schritt 9).</div>
+  </section>
+
+  <section id="berichte">
+    <h2><span class="nr">11</span>Berichte drucken</h2>
+    <p>Unter <b class="ui">Berichte</b> entsteht ein Ernährungsbericht zum Ausdrucken oder als PDF, zum Beispiel für den Termin oder für die Ärztin.</p>
+    <ol class="schritte">
+      <li>Die <b>Person</b> wählen.</li>
+      <li>Den Zeitraum wählen: <b class="ui">Letzte Woche</b>, <b class="ui">Letzter Monat</b>, <b class="ui">Letzte 4 Wochen</b> oder selbst Von und Bis eintragen. Höchstens 3 Monate.</li>
+      <li>Bei <b>Kopfzeile</b> wählen, ob nur Kürzel und Code oder der Name auf dem Bericht steht.</li>
+      <li>Auf Wunsch Profilangaben und Vitamine und Mineralstoffe ankreuzen und eine Notiz schreiben. Die Notiz wird nicht gespeichert.</li>
+      <li>Auf <b class="ui">Bericht anzeigen</b>, dann <b class="ui">Drucken oder PDF</b>.</li>
+    </ol>
+    <figure><a href="pro-bilder/anleitung/berichte.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/berichte.jpg" alt="Einstellungen für einen Bericht: Zeitraum, Kopfzeile, Notiz" width="1600" height="557" loading="lazy"></a>
+      <figcaption>Zeitraum und Kopfzeile wählen.</figcaption></figure>
+    <figure><a href="pro-bilder/anleitung/bericht-ergebnis.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/bericht-ergebnis.jpg" alt="Fertiger Ernährungsbericht mit Kennzahlen, Soll, Ist und Quellen" width="1600" height="1033" loading="lazy"></a>
+      <figcaption>Der fertige Bericht: Ist, Soll, erfüllt ja oder nein und die Quelle jedes Richtwerts.</figcaption></figure>
+    <p>Die Praxisangaben oben im Bericht kommen aus den <a href="#einstellungen">Einstellungen</a>.</p>
   </section>
 
   <section id="auswertungen">
-    <h2><span class="nr">7</span>Auswertungen und Export</h2>
-    <p>Unter <b class="ui">Auswertungen</b> sehen Sie alle Personen im Vergleich: Gemüse und Obst, Kalorien gegen das Ziel und den Score je Woche. Oben wählen Sie den Zeitraum (7, 14 oder 30 Tage).</p>
+    <h2><span class="nr">12</span>Auswertungen</h2>
+    <p>Unter <b class="ui">Auswertungen</b> sehen Sie alle Personen im Vergleich: Gemüse und Obst, Kalorien gegen das Ziel, den Score je Woche und eine Tabelle mit allen Werten. Oben wählen Sie 7, 14 oder 30 Tage.</p>
     <figure><a href="pro-bilder/anleitung/09-auswertungen.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/09-auswertungen.jpg" alt="Auswertungen: Gemüse und Obst je Person, Kalorien gegen Soll" width="1600" height="1000" loading="lazy"></a>
       <figcaption>Alle Personen im Vergleich.</figcaption></figure>
-    <p>Mit <b class="ui">Exportieren</b> drucken Sie die Werte oder speichern sie als PDF, zum Beispiel für den nächsten Termin.</p>
+    <p>Mit <b class="ui">Exportieren</b> drucken Sie die Übersicht oder speichern sie als PDF.</p>
+  </section>
+
+  <section id="keys">
+    <h2><span class="nr">13</span>Keys verlängern, übergeben, beenden</h2>
+    <p>In der Ansicht einer Person öffnet der Knopf <b class="ui">Key</b> ein kleines Menü:</p>
+    <dl class="knoepfe">
+      <dt>Verlängern</dt><dd>Um 1, 3 oder 6 Monate.</dd>
+      <dt>An andere Fachkraft übergeben</dt><dd>Die neue Fachkraft schickt der Person einen eigenen Key. Löst sie ihn ein, endet Ihr Key automatisch. Daten gehen nie direkt von Praxis zu Praxis, Ihre eigenen Notizen bleiben bei Ihnen.</dd>
+      <dt>Key beenden</dt><dd>Premium und Ihr Zugriff enden sofort, die Person wandert ins Archiv.</dd>
+    </dl>
+    <p>Unter <b class="ui">Keys</b> im Menü stehen alle Keys mit Laufzeit und Status. Dort lassen sich Keys auch kürzen, die Notiz ändern und noch nicht eingelöste Keys erneut per E-Mail, QR-Code oder Link schicken.</p>
+    <figure><a href="pro-bilder/anleitung/06-key-karte.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/06-key-karte.jpg" alt="Ein Key mit Status Läuft und Einwilligung erteilt" width="1600" height="241" loading="lazy"></a>
+      <figcaption>Ein Key mit Status: läuft, Einwilligung erteilt.</figcaption></figure>
   </section>
 
   <section id="abrechnung">
-    <h2><span class="nr">8</span>Keys verwalten und Abrechnung</h2>
-    <p>Unter <b class="ui">Keys</b> steht jeder Key mit Laufzeit und Status. Dort können Sie einen Key <b>verlängern</b>, <b>kürzen</b> oder <b>beenden</b> und die Notiz ändern.</p>
-    <figure><a href="pro-bilder/anleitung/06-key-karte.jpg" target="_blank" rel="noopener"><img src="pro-bilder/anleitung/06-key-karte.jpg" alt="Ein Key mit Status Läuft und Einwilligung erteilt" width="1600" height="241" loading="lazy"></a>
-      <figcaption>Ein Key mit Status: läuft, Einwilligung erteilt.</figcaption></figure>
-    <p>Unter <b class="ui">Abrechnung</b> stehen Ihr Preis und die Keys je Monat. Berechnet werden nur eingelöste Keys, jeder angefangene Monat zählt voll. Die Rechnung für den Vormonat kommt am 1. des Monats. Dort hinterlegen Sie auch die Zahlungsart (Lastschrift oder Karte).</p>
+    <h2><span class="nr">14</span>Abrechnung</h2>
+    <p>Unter <b class="ui">Abrechnung</b> stehen Ihr Preis und die Keys je Monat.</p>
+    <ul>
+      <li>Berechnet werden nur eingelöste Keys. Jeder angefangene Monat zählt voll.</li>
+      <li>Die Rechnung für den Vormonat kommt am 1. des Monats und wird per Lastschrift oder Karte eingezogen.</li>
+      <li>Die Zahlungsart hinterlegen und ändern Sie dort selbst. Dort finden Sie auch alle Rechnungen.</li>
+      <li>Keys lassen sich jederzeit beenden. Keine Grundgebühr.</li>
+    </ul>
+  </section>
+
+  <section id="einstellungen">
+    <h2><span class="nr">15</span>Einstellungen</h2>
+    <dl class="knoepfe">
+      <dt>Praxisdaten</dt><dd>Name, Praxis, Berufsbezeichnung, Telefon, Anschrift und Webseite. Sie stehen auf Berichten, QR-Karten und in den Key-Mails. Am besten gleich zu Beginn ausfüllen.</dd>
+      <dt>Darstellung</dt><dd>Hell, dunkel oder automatisch wie das Gerät.</dd>
+      <dt>Passwort ändern</dt><dd>Neues Passwort festlegen.</dd>
+      <dt>Abmelden</dt><dd>Auch oben rechts über Ihren Namen.</dd>
+    </dl>
+  </section>
+
+  <section id="mehr">
+    <h2><span class="nr">16</span>So bewertet Root Index, Wunschliste</h2>
+    <dl class="knoepfe">
+      <dt>So bewertet Root Index</dt><dd>Die ausführliche Fassung der Bewertung mit Rechenweg, Beispielen und Quellen. Vertraulich, nur für registrierte Fachleute nach der Vereinbarung. Zum Drucken gibt es einen eigenen Knopf.</dd>
+      <dt>Wunschliste</dt><dd>Was soll Root Index für Ihre Praxis noch können? Hier tragen Sie Wünsche ein. Alle Fachleute sehen alle Wünsche. Gibt es einen schon, klicken Sie „Ich auch“.</dd>
+    </dl>
+    <p>Pläne, Rezepte und Berichte sind mit „in Arbeit“ markiert. Sie funktionieren schon und werden laufend verbessert.</p>
   </section>
 
   <section>
