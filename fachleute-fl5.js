@@ -31,6 +31,7 @@ const CSS = `
 .f5 .f5-reihe > label{font-size:13px;font-weight:800;display:flex;flex-direction:column;gap:3px}
 .f5 input,.f5 select,.f5 textarea{padding:8px 9px;border:1px solid var(--f5-linie);border-radius:9px;font:inherit;font-size:15px;background:var(--f5-panel);color:inherit}
 .f5 textarea{width:100%;min-height:80px;resize:vertical}
+.f5 input[type=checkbox]{width:auto;flex:0 0 auto;padding:0;margin:0}   /* 03.12.2026: Häkchen vor dem Text, nicht allein in der Mitte (globales input{width:100%}) */
 .f5 .f5-b{border:1px solid var(--f5-linie);background:var(--f5-panel);border-radius:9px;padding:7px 11px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;color:var(--f5-dunkel)}
 .f5 .f5-b.gruen{background:var(--f5-gruen);border-color:var(--f5-gruen);color:#fff}
 .f5 .f5-b.rot{color:var(--f5-rot);border-color:#f0c6c2}

@@ -1405,13 +1405,27 @@ const zz = (x, st) => x==null || isNaN(Number(x)) ? '–' : Number(x).toLocaleSt
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-dd]');
   document.querySelectorAll('.dd.auf').forEach(d => { if(!t || d !== t.closest('.dd')) d.classList.remove('auf'); });
-  if(t){ t.closest('.dd').classList.toggle('auf'); return; }
+  if(t){ const dd = t.closest('.dd'); dd.classList.toggle('auf'); if(dd.classList.contains('auf')) ddPlatz(dd); return; }
   const g = e.target.closest('[data-geh]'); if(g){ geh(g.dataset.geh); return; }
   const n = e.target.closest('[data-neu]'); if(n){ neuerKey(n.dataset.neu); return; }
   if(e.target.closest('[data-druck]')){ drucken(); return; }
   const aw = e.target.closest('[data-aw]'); if(aw){ AW_TAGE = Number(aw.dataset.aw); $('awZeitText').textContent = aw.textContent; ladeAuswertungen(); return; }
   const tr = e.target.closest('tr[data-ziel]'); if(tr){ geh(tr.dataset.ziel); return; }
 });
+/* 03.12.2026 (Ralph „Ja, beheben“): Menü bleibt im sichtbaren Bereich. Ragt es links oder rechts aus dem
+   umgebenden Bereich mit Scrollrand heraus (z. B. Key-Menü in der Personenansicht, #kDetail), öffnet es zur anderen Seite. */
+function ddPlatz(dd){
+  const m = dd.querySelector('.dd-menu'); if(!m) return; m.style.left = m.style.right = '';
+  let c = dd.parentElement; while(c && c !== document.body && getComputedStyle(c).overflowX === 'visible') c = c.parentElement;
+  const g = c && c !== document.body ? c.getBoundingClientRect() : {left: 0, right: innerWidth};
+  const d = dd.getBoundingClientRect(), r = m.getBoundingClientRect(), x0 = r.left - d.left;
+  const min = Math.max(g.left, 0) + 4 - d.left, max = Math.min(g.right, innerWidth) - 4 - d.left - r.width;
+  const passt = x => x >= min && x <= max;
+  if(passt(x0)) return;
+  const x1 = Math.abs(x0) < 1 ? d.width - r.width : 0;   // erst zur anderen Seite, sonst so weit schieben, dass es reinpasst
+  const x = passt(x1) ? x1 : Math.max(min, Math.min(x0, max));
+  m.style.left = x + 'px'; m.style.right = 'auto';
+}
 document.addEventListener('keydown', e => { if(e.key==='Escape') document.querySelectorAll('.dd.auf').forEach(d => d.classList.remove('auf')); });
 document.querySelectorAll('#menueListe [data-v]').forEach(b => b.onclick = () => { $('menue').classList.remove('auf'); geh(b.dataset.v); });
 $('menueAuf').onclick = () => { const a = $('menue').classList.toggle('auf'); $('menueAuf').setAttribute('aria-expanded', String(a)); };
@@ -1946,7 +1960,7 @@ $('qrDruck').onclick = () => { $('dlgQr').close(); document.body.classList.add('
 
 start();
 </script>
-<script src="fachleute-fl5.js?v=8"></script>
+<script src="fachleute-fl5.js?v=9"></script>
 <script src="therapeut-zahlung.js?v=4"></script>
 </body>
 </html>
