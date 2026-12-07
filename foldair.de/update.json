@@ -1,7 +1,7 @@
 {
-  "build": 202612011458,
-  "version": "1.0.27",
-  "notes": "Absturz behoben: Foldair konnte beim Zuklappen von Ordnern in der Seitenleiste abstürzen. Der Ordnerbaum flackert beim Neu-Einlesen nicht mehr.",
-  "url": "https://foldair.de/download/Foldair-1.0.27.update",
-  "sha256": "51aa97c892819e73a26abd48474e512fe344c619a5f29de7b9d41887a985dfad"
+  "build": 202612070857,
+  "version": "1.0.28",
+  "notes": "Entf-Taste legt Dateien wie unter Windows in den Papierkorb. Eine Datei in ihren eigenen Ordner zu ziehen, erzeugt keine Kopie mit (2) mehr. Ziehen von NAS- und iCloud-Laufwerken wird richtig erkannt.",
+  "url": "https://foldair.de/download/Foldair-1.0.28.update",
+  "sha256": "9896435f6805859d85c4c6ba79a52a0885f7bd14f2d027f338d5eeae380563b3"
 }
