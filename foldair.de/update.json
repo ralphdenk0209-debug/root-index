@@ -1,7 +1,7 @@
 {
-  "build": 202612071123,
-  "version": "1.0.29",
-  "notes": "Foldair startet jetzt auch zuverlässig, wenn macOS bei der Abfrage des freien Speichers hängt. Vorher konnte das Fenster ausbleiben.",
-  "url": "https://foldair.de/download/Foldair-1.0.29.update",
-  "sha256": "ee93b3e5c528af89cda70ff4d967fe370d58ef0ca7722d9c92f58787deb60ab0"
+  "build": 202612071731,
+  "version": "1.0.30",
+  "notes": "Absturz in der Schnellansicht (Leertaste) behoben. Die Pfeiltasten blättern dort jetzt wie im Finder durch den Ordner. Dateien lassen sich zuverlässiger zwischen zwei Ordnern ziehen, auch PowerPoint- und Office-Dateien.",
+  "url": "https://foldair.de/download/Foldair-1.0.30.update",
+  "sha256": "3c721bd38efcde64d18ba541a16f711d1df4b510974b1f843ffc72bfaef5df0e"
 }
