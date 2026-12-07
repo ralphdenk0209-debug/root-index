@@ -1,7 +1,7 @@
 {
-  "build": 202612070857,
-  "version": "1.0.28",
-  "notes": "Entf-Taste legt Dateien wie unter Windows in den Papierkorb. Eine Datei in ihren eigenen Ordner zu ziehen, erzeugt keine Kopie mit (2) mehr. Ziehen von NAS- und iCloud-Laufwerken wird richtig erkannt.",
-  "url": "https://foldair.de/download/Foldair-1.0.28.update",
-  "sha256": "9896435f6805859d85c4c6ba79a52a0885f7bd14f2d027f338d5eeae380563b3"
+  "build": 202612071123,
+  "version": "1.0.29",
+  "notes": "Foldair startet jetzt auch zuverlässig, wenn macOS bei der Abfrage des freien Speichers hängt. Vorher konnte das Fenster ausbleiben.",
+  "url": "https://foldair.de/download/Foldair-1.0.29.update",
+  "sha256": "ee93b3e5c528af89cda70ff4d967fe370d58ef0ca7722d9c92f58787deb60ab0"
 }
