@@ -11500,35 +11500,58 @@ async function kkLoeschen(i,btn){
   if(res.error){ alert('Fehler: '+res.error.message); return; }
   kkZu(); kkLaden();
 }
+/* 10.12.2026 (Ralph: "beim drauf klicken dauert es eine sekunde bis der eintrag nach unten
+   springt" und "das barcode scannen in der einkaufsliste ging heute bei sandra nicht"):
+   1) Der Kopf (Eingabe, Knoepfe, Kamera, Meldung) wird nur EINMAL gebaut, danach wird nur
+      die Liste darunter neu gezeichnet. Vorher ersetzte jedes Nachladen die ganze Box -
+      auch die laufende Kamera. Kam der Katalog im Hintergrund an (renderEinkaufSeite),
+      waehrend die Kamera schon offen war, verschwand sie mitten im Scannen.
+   2) Abhaken zeichnet sofort aus dem Zwischenstand (_einkDaten + _einkLokal); gespeichert
+      und nachgeladen wird im Hintergrund. Vorher: Animation, Speichern abwarten, ganze
+      Liste vom Server holen - erst dann sprang der Eintrag. */
+let _einkDaten=null, _einkLokal={}, _einkLadeNr=0, _einkGezeigt=0;
 async function loadEinkauf(){
   const box=document.getElementById(_einkTarget); if(!box) return;
-  /* Position merken und den Platzhalter NUR beim ersten Aufbau zeigen. Sonst schrumpft
-     die Seite auf eine Zeile, der Scroll wird auf 0 geklemmt und ist danach verloren. */
-  const _y = window.pageYOffset || document.documentElement.scrollTop || 0;
-  const _hatte = box.children.length > 0;
-  if(!_hatte) box.innerHTML='<div style="color:var(--muted);font-size:13px">Lade…</div>';
-  const _fertig = function(html){
-    box.innerHTML = html;
-    try{ kkRender(); }catch(e){}
-    if(_hatte){ try{ window.scrollTo(0,_y); }catch(e){
-      try{ console.warn('Einkaufsliste: Position konnte nicht gehalten werden',e); }catch(_){} } }
-  };
+  if(!box.children.length) box.innerHTML='<div style="color:var(--muted);font-size:13px">Lade…</div>';
+  const nr=++_einkLadeNr, t0=Date.now();
   /* 01.10.2026: Liste und Haushalts-Status gleichzeitig holen statt nacheinander */
   const _hhAn=!!(ME && typeof feat==='function' && feat('haushalt'));
   const _er=await Promise.all([
     Promise.resolve(client.rpc("cb_einkauf_list_v2")).then(function(r){ return (r&&r.error)?client.rpc("cb_einkauf_list"):r; }).catch(function(){ return {}; }),
     _hhAn ? Promise.resolve(client.rpc("cb_haushalt_status")).catch(function(){ return {}; }) : null
   ]);
+  /* Eine aeltere Antwort, die nach einer neueren ankommt, wird verworfen. */
+  if(nr<_einkGezeigt) return;
+  _einkGezeigt=nr;
   let rows=(_er[0]&&_er[0].data)||[];
   /* 28z17: Haushalts-Status (Beta-Flag) - EINE kleine RPC je Anzeige */
   let hh=null;
   if(_hhAn){
     try{ let st=_er[1]&&_er[1].data; if(typeof st==='string'){ try{ st=JSON.parse(st);}catch(e){} } if(st&&st.ok) hh=st.haushalt||null; window._HH=hh; }catch(e){}
   }
-  const offen=rows.filter(r=>!r.erledigt), erl=rows.filter(r=>r.erledigt);
-  let h=(ME && typeof feat==='function' && feat('haushalt'))?hhMiniZeile(hh):'';   /* 28z29: Balken -> Mini-Zeile */
+  /* Lokales Abhaken gilt, bis eine Antwort da ist, die NACH dem Speichern geholt wurde. */
+  Object.keys(_einkLokal).forEach(function(k){ const o=_einkLokal[k]; if(o.fertig && o.fertig<=t0) delete _einkLokal[k]; });
+  _einkDaten={rows:rows, hh:hh, hhAn:_hhAn};
+  einkZeichnen();
+}
+function einkZeichnen(){
+  const box=document.getElementById(_einkTarget); if(!box||!_einkDaten) return;
+  const rows=_einkDaten.rows.map(function(r){
+    const o=_einkLokal[r.eintrag_id];
+    return o?Object.assign({},r,{erledigt:o.erledigt, erledigt_am:o.erledigt?o.am:null}):r;
+  });
+  const hhHtml=_einkDaten.hhAn?hhMiniZeile(_einkDaten.hh):'';   /* 28z29: Balken -> Mini-Zeile */
+  const liste=einkListeHtml(rows);
+  const lBox=box.querySelector('#einkListe'), hBox=box.querySelector('#einkHH');
+  if(lBox && hBox && box.querySelector('#einkReader')){
+    /* Kopf steht schon: Eingabe, Vorschlaege und eine laufende Kamera bleiben unberuehrt. */
+    if(hBox.innerHTML!==hhHtml) hBox.innerHTML=hhHtml;
+    lBox.innerHTML=liste;
+    return;
+  }
   /* Kundenkarten (Ralph 28.09.2026) - nur auf der Einkaufsseite, oben, damit sie an der Kasse sofort da sind */
-  if(_einkScanUnten()) h='<div id="einkKarten"></div>'+h;
+  let h=_einkScanUnten()?'<div id="einkKarten"></div>':'';
+  h+='<div id="einkHH">'+hhHtml+'</div>';
   /* 28z29 (Ralph): am Handy war die Zeile gequetscht - Input volle Breite, Knoepfe darunter */
   h+='<div style="margin-bottom:8px">'
     +'<input id="einkInput" autocomplete="off" placeholder="Ich brauche… (Produkt aus dem Katalog suchen)" oninput="einkSuggest(this.value)" onkeydown="if(event.key===\'Enter\')einkaufAdd()" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--line);border-radius:10px">'
@@ -11544,10 +11567,18 @@ async function loadEinkauf(){
     +'<div id="einkSug" style="margin:-2px 0 8px"></div>'
     +'<div id="einkReader" style="margin-bottom:8px"></div>'
     +'<div id="einkMsg" style="font-size:12.5px;margin-bottom:8px;line-height:1.45"></div>'
-    ;
+    +'<div id="einkListe">'+liste+'</div>';
+  box.innerHTML=h;
+  try{ kkRender(); }catch(e){}
+}
+function einkListeHtml(rows){
+  const offen=rows.filter(function(r){ return !r.erledigt; });
+  /* Zuletzt Erledigtes oben - auch fuer gerade erst lokal Abgehaktes. */
+  const _ms=function(r){ const t=r.erledigt_am?new Date(r.erledigt_am).getTime():0; return isNaN(t)?0:t; };
+  const erl=rows.filter(function(r){ return r.erledigt; }).sort(function(a,b){ return _ms(b)-_ms(a); });
+  let h='';
   if(!rows.length){
-    h+='<div style="color:var(--muted);font-size:13px;padding:14px 0">Liste ist leer – tippe oben ein, scanne einen Barcode oder erzeuge sie aus dem Wochenplan.</div>';
-    _fertig(h); return;
+    return '<div style="color:var(--muted);font-size:13px;padding:14px 0">Liste ist leer – tippe oben ein, scanne einen Barcode oder erzeuge sie aus dem Wochenplan.</div>';
   }
   /* 30.09.2026: Reihenfolge kommt vom Server (cb_einkauf_list: eigene Ladenreihenfolge,
      sonst alphabetisch) - hier wurde sie nochmal alphabetisch umsortiert und die eigene
@@ -11590,10 +11621,10 @@ async function loadEinkauf(){
       h+='<div style="font-size:12px;color:var(--muted);margin:10px 0 5px">'+esc(k)+' · '+_bm[k].length+'</div>';
       h+=einkGrid(_bm[k].map(function(r){ return einkRow(r,true); }).join(''));
     });
-    if(erl.length>_erlZeig.length) h+='<button onclick="window._einkErlAlle=true;loadEinkauf()" style="margin-top:8px;width:100%;padding:10px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font-size:13px">Alle '+erl.length+' erledigten zeigen</button>';
+    if(erl.length>_erlZeig.length) h+='<button onclick="window._einkErlAlle=true;einkZeichnen()" style="margin-top:8px;width:100%;padding:10px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--muted);cursor:pointer;font-size:13px">Alle '+erl.length+' erledigten zeigen</button>';
   }
   if(offen.some(function(r){ return einkAmzBtn(r.produkt_id); })) h+=AMZ_HINWEIS;
-  _fertig(h);
+  return h;
 }
 async function einkaufAdd(){
   const t=document.getElementById("einkInput");
@@ -11607,6 +11638,9 @@ async function einkaufAdd(){
   const args = p ? {p_titel:null,p_menge:null,p_produkt_id:p.id} : {p_titel:einkGenerisch(titel),p_menge:null,p_produkt_id:null};
   const {error}=await client.rpc("cb_einkauf_add",args);
   if(error){ alert("Fehler: "+error.message); return; }
+  /* 10.12.2026: Der Kopf wird nicht mehr neu gebaut - Eingabe selbst leeren. */
+  t.value='';
+  const sg=document.getElementById('einkSug'); if(sg) sg.innerHTML='';
   await loadEinkauf();
 }
 /* Barcode scannen -> Produkt direkt in die Einkaufsliste (mit richtiger Kategorie) */
@@ -11658,24 +11692,34 @@ function _einkZeigen(id){
 }
 async function einkaufToggle(id,checked){
   const el=document.getElementById('einkRow'+id);
-  /* Abgehakt gleitet nach unten (dorthin wandert es), zurueckgeholt nach oben. */
+  /* Kurzer Ruck in die Richtung, in die es wandert - dann sofort an den neuen Platz.
+     10.12.2026: Gespeichert wird danach im Hintergrund (vorher ~1 s Warten). */
   if(el && !_einkRuhig()){
-    el.style.transition='transform .2s ease, opacity .2s ease';
-    el.style.transform='translateY('+(checked?14:-14)+'px)';
-    el.style.opacity='.25';
-    await new Promise(function(r){ setTimeout(r,170); });
+    el.style.transition='transform .1s ease, opacity .1s ease';
+    el.style.transform='translateY('+(checked?10:-10)+'px)';
+    el.style.opacity='.35';
+    await new Promise(function(r){ setTimeout(r,90); });
   }
-  try{ await client.rpc("cb_einkauf_toggle",{p_eintrag:id,p_erledigt:checked}); }
-  catch(e){
-    /* Fehlgeschlagen: die Zeile zurueckholen statt sie halb verschwunden stehenzulassen. */
-    if(el){ el.style.transform=''; el.style.opacity=''; }
+  const o={erledigt:checked, am:new Date().toISOString(), fertig:0};
+  _einkLokal[id]=o;
+  einkZeichnen();
+  _einkZeigen(id);
+  if(checked) einkRueckgaengigZeigen(id); else { const u=document.getElementById('einkUndoBar'); if(u) u.remove(); }
+  try{
+    const r=await client.rpc("cb_einkauf_toggle",{p_eintrag:id,p_erledigt:checked});
+    if(r&&r.error) throw r.error;
+  }catch(e){
+    /* Fehlgeschlagen: zurueck an den alten Platz und sagen, warum. */
+    if(_einkLokal[id]===o) delete _einkLokal[id];
+    einkZeichnen();
     try{ console.warn('Einkaufsliste: Abhaken fehlgeschlagen',e); }catch(_){}
     einkMsg('Konnte nicht gespeichert werden: '+esc((e&&e.message)||String(e)),'var(--k-dc2626)');
     return;
   }
-  await loadEinkauf();
-  _einkZeigen(id);
-  if(checked) einkRueckgaengigZeigen(id);
+  o.fertig=Date.now();
+  /* Erst nachladen, wenn nichts mehr unterwegs ist - sonst springt beim schnellen
+     Abhaken mehrerer Eintraege einer kurz zurueck. */
+  if(!Object.keys(_einkLokal).some(function(k){ return !_einkLokal[k].fertig; })) loadEinkauf();
 }
 /* 03.10.2026 (App = Web, wie EinkaufView in der App): nach dem Abhaken 6 s eine
    Leiste "Rueckgaengig" - ein Fehltipp im Laden ist sonst nur muehsam zu finden. */
@@ -18634,7 +18678,7 @@ window.addEventListener('scroll',function(){ if(typeof updateFloatBtns==='functi
    Also: Die App prüft selbst, ob sie veraltet ist, und sagt es.
    ============================================================ */
 
-const APP_BUILD="2026-11-19-01";
+const APP_BUILD="2026-12-10-01";
 let _updateGezeigt = false;
 
 /* Produkteditor im Consumer nur bei echtem Admin-Bedarf nachladen. Im
