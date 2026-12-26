@@ -1,7 +1,7 @@
 {
-  "build": 202612071731,
-  "version": "1.0.30",
-  "notes": "Absturz in der Schnellansicht (Leertaste) behoben. Die Pfeiltasten blättern dort jetzt wie im Finder durch den Ordner. Dateien lassen sich zuverlässiger zwischen zwei Ordnern ziehen, auch PowerPoint- und Office-Dateien.",
-  "url": "https://foldair.de/download/Foldair-1.0.30.update",
-  "sha256": "3c721bd38efcde64d18ba541a16f711d1df4b510974b1f843ffc72bfaef5df0e"
+  "build": 202612262053,
+  "version": "1.0.31",
+  "notes": "Foldair ist schneller: Ordner mit vielen Dateien öffnen deutlich zügiger, und beim schnellen Wechseln hakt es kaum noch. Unterordner werden im Hintergrund vorgeladen und stehen beim Klick sofort da. Der Speicher-Agent schlägt keine Projektordner mehr zum Löschen vor.",
+  "url": "https://foldair.de/download/Foldair-1.0.31.update",
+  "sha256": "a2a6bf5fd0b1013026028836db7081c03d5973a2faa7735abe8c125075138dc2"
 }
