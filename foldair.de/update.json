@@ -1,7 +1,7 @@
 {
-  "build": 202612270852,
-  "version": "1.0.32",
-  "notes": "Behoben: Manchmal stand „Dieser Ordner ist leer“ da, obwohl Dateien im Ordner waren, oder die Anzahl unten stimmte nicht.",
-  "url": "https://foldair.de/download/Foldair-1.0.32.update",
-  "sha256": "ae0e734a9fff48f5b77c8b63d4523705a62704f418f97cce4171842a98923ada"
+  "build": 202612271541,
+  "version": "1.0.33",
+  "notes": "Behoben: macOS fragte beim Start manchmal, ob Foldair auf Daten anderer Apps zugreifen darf. Foldair lässt diese geschützten Ordner beim Berechnen der Ordnergrößen jetzt aus. Ordner, bei denen deshalb etwas fehlt, zeigen ein „>“ vor der Größe.",
+  "url": "https://foldair.de/download/Foldair-1.0.33.update",
+  "sha256": "a0374af1ea24ba5f0a2a70656cb03ca9db308f4985c2ee577ef3f88d6181fe04"
 }
