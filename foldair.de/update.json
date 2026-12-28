@@ -1,7 +1,7 @@
 {
-  "build": 202612272006,
-  "version": "1.0.34",
-  "notes": "Behoben: Die rote Zahl am Agent-Knopf war oft viel zu hoch, weil dieselben Vorschläge nach jedem Neustart noch einmal gezählt wurden. Jetzt zeigt sie nur, was offen ist und was du noch nicht angesehen hast.",
-  "url": "https://foldair.de/download/Foldair-1.0.34.update",
-  "sha256": "4b7fd738e75ece6665c7d52bd3c9007520b0e4cc64568dfe3a660a4d3f884bf4"
+  "build": 202612281258,
+  "version": "1.0.35",
+  "notes": "Neu: In der Ansicht „Zwei Ordner“ kannst du jetzt auch den rechten Ordnerbaum breiter oder schmaler ziehen. Foldair merkt sich die Breite, ein Doppelklick auf die Linie stellt sie zurück.",
+  "url": "https://foldair.de/download/Foldair-1.0.35.update",
+  "sha256": "ba154a1b510341e20776125db37b098b2ce5056b0985135477ecf6a97d0f7035"
 }
