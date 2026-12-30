@@ -1,7 +1,7 @@
 {
-  "build": 202612281258,
-  "version": "1.0.35",
-  "notes": "Neu: In der Ansicht „Zwei Ordner“ kannst du jetzt auch den rechten Ordnerbaum breiter oder schmaler ziehen. Foldair merkt sich die Breite, ein Doppelklick auf die Linie stellt sie zurück.",
-  "url": "https://foldair.de/download/Foldair-1.0.35.update",
-  "sha256": "ba154a1b510341e20776125db37b098b2ce5056b0985135477ecf6a97d0f7035"
+  "build": 202612281848,
+  "version": "1.0.36",
+  "notes": "Neu: Umbenennen mit der Maus wie im Windows-Explorer. Datei oder Ordner anklicken, kurz warten und noch einmal auf den Namen klicken. Ein normaler Doppelklick öffnet weiter wie bisher.",
+  "url": "https://foldair.de/download/Foldair-1.0.36.update",
+  "sha256": "d800a14f40eace69507631435c7a7687813969676f2dad249de3c206877acea4"
 }
